@@ -21,8 +21,6 @@ class Settings(BaseSettings):
 
     AI_PROVIDER: str = "openai"
 
-    OPENAI_API_KEY: str = ""
-
     OPENAI_MODEL: str = "gpt-5.5"
 
     OLLAMA_MODEL: str = "llama3"
