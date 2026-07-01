@@ -1,0 +1,18 @@
+
+        <html>
+        <body>
+
+        <h1>AQUA Investigation Report</h1>
+
+        <h2>Summary</h2>
+        <p>The log shows repeated Android vendor/service warnings rather than a clear application crash. The most prominent issue is the camera HAL/APS logging component repeatedly failing to create/open log files under /data/vendor/cam_alog_*.txt, with messages suggesting an SELinux or permission/path problem. There are also recurring UAH_CLIENT resource lookup failures, charger path warnings, and one MediaTek AAL ioctl error.</p>
+
+        <h2>Severity</h2>
+        <p>Medium</p>
+
+        <h2>Root Cause</h2>
+        <p>Most probable root cause is a vendor HAL permission/SELinux labeling or missing directory issue preventing camerahalserver/APS_ALOG from writing camera diagnostic logs to /data/vendor. Secondary messages likely come from unavailable optional vendor resources or kernel/sysfs nodes.</p>
+
+        </body>
+        </html>
+        

@@ -1,0 +1,18 @@
+
+        <html>
+        <body>
+
+        <h1>AQUA Investigation Report</h1>
+
+        <h2>Summary</h2>
+        <p>The log shows repeated Android framework Parcel warnings: code is attempting to read or write primitive data at offsets that Android has marked as containing a protected Parcel object, likely a Binder object/file descriptor/native object. The repeated positions 0, 4, 8, 12, and 16 inside an object of size 24 suggest something is iterating through a Parcel as raw integers/bytes even though the Parcel contains a protected object at offset 0. The separate `[UAH_CLIENT]: failed to get resource value` line is likely a vendor performance-framework warning and is probably unrelated unless it coincides with visible performance issues.</p>
+
+        <h2>Severity</h2>
+        <p>Medium</p>
+
+        <h2>Root Cause</h2>
+        <p>Most likely a Parcel marshalling/unmarshalling mismatch or vendor/system service bug where a Parcel containing a Binder object, file descriptor, or other protected object is being read as raw primitive data. Common causes include mismatched AIDL/interface versions, incorrect Parcelable read/write order, manual native Parcel parsing, using appendFrom/copying Parcel data incorrectly, or a device/vendor framework component doing unsupported Parcel inspection.</p>
+
+        </body>
+        </html>
+        

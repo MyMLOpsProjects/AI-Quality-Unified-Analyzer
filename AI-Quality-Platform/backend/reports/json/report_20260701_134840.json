@@ -1,0 +1,14 @@
+{
+    "summary": "Logs are dominated by repeated Camera HAL APS_ALOG failures when attempting to create/write camera diagnostic log files under /data/vendor/cam_alog_*.txt. The component reports inability to open the file/directory and suggests SELinux is blocking access. Other repeated entries such as UAH resource lookup failures, missing charger hyper path, missing MediaTek proc nodes, thermal readings, and lowmemorykiller 'device has enough memory' messages appear to be vendor/platform noise and do not indicate an immediate crash or memory pressure issue.",
+    "severity": "Medium",
+    "root_cause": "Most likely a Camera HAL logging path permission/SELinux policy issue: camerahalserver/APS_ALOG cannot access or create files in /data/vendor, or the expected directory/context is missing/misconfigured.",
+    "recommendations": [
+        "Check dmesg/logcat for SELinux AVC denials related to camerahalserver, APS_ALOG, and /data/vendor/cam_alog*.",
+        "Verify that the target directory exists, has the correct owner/group, permissions, and SELinux context for Camera HAL vendor logging.",
+        "Fix vendor sepolicy or file_contexts to allow the Camera HAL logging component to write only to the intended vendor log directory.",
+        "If camera diagnostic logging is not required in this build, disable APS_ALOG/file logging to avoid repeated error spam.",
+        "Restart camerahalserver after correcting permissions/policy and retest camera open/capture/video flows.",
+        "Treat UAH_CLIENT, ChargerInfo, MtkLpm parser, and lowmemorykiller entries as secondary unless correlated with a user-visible issue."
+    ],
+    "confidence": 0.88
+}

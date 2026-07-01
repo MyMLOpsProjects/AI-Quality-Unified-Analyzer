@@ -1,0 +1,18 @@
+
+        <html>
+        <body>
+
+        <h1>AQUA Investigation Report</h1>
+
+        <h2>Summary</h2>
+        <p>The log shows repeated vendor/service warnings on an Android/MediaTek device. The most prominent issue is Camera HAL APS_ALOG failing every ~5 seconds to create/write camera diagnostic log files under /data/vendor, likely due to SELinux denial, missing directory, or incorrect permissions/context. There are also recurring UAH_CLIENT resource lookup failures, charger path warnings, and missing MediaTek low-power proc nodes, but these look secondary/noisy unless correlated with a functional issue.</p>
+
+        <h2>Severity</h2>
+        <p>Medium</p>
+
+        <h2>Root Cause</h2>
+        <p>Most probable root cause is a vendor camera HAL logging component attempting to write APS/ALog files to /data/vendor/cam_alog_*.txt without the required directory access, SELinux policy allowance, or correct filesystem labeling/permissions. The message explicitly says file open failed, failed to open directory, and suggests SELinux is blocking camerahalserver.</p>
+
+        </body>
+        </html>
+        

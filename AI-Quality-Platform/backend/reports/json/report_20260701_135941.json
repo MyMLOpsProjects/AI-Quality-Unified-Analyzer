@@ -1,0 +1,17 @@
+{
+    "summary": "The log shows repeated vendor/service warnings on an Android/MediaTek device. The most prominent issue is Camera HAL APS_ALOG failing every ~5 seconds to create/write camera diagnostic log files under /data/vendor, likely due to SELinux denial, missing directory, or incorrect permissions/context. There are also recurring UAH_CLIENT resource lookup failures, charger path warnings, and missing MediaTek low-power proc nodes, but these look secondary/noisy unless correlated with a functional issue.",
+    "severity": "Medium",
+    "root_cause": "Most probable root cause is a vendor camera HAL logging component attempting to write APS/ALog files to /data/vendor/cam_alog_*.txt without the required directory access, SELinux policy allowance, or correct filesystem labeling/permissions. The message explicitly says file open failed, failed to open directory, and suggests SELinux is blocking camerahalserver.",
+    "recommendations": [
+        "Check whether the camera actually fails, crashes, or only logs these warnings. If camera functionality is normal, this may be vendor debug-log noise rather than a user-facing failure.",
+        "Inspect SELinux denials around the same timestamp with `adb logcat -b all | grep -i avc` or `adb shell dmesg | grep -i avc`. Look for denials involving `camerahalserver`, `hal_camera`, `vendor_camera`, `/data/vendor`, or `cam_alog`.",
+        "Verify `/data/vendor` exists and has correct ownership, permissions, and SELinux context. On production builds, do not simply disable SELinux; fix the file context or policy.",
+        "If this is a custom ROM/vendor integration, add the proper `file_contexts` entry and SELinux allow rules for the camera HAL log path, or disable the vendor camera ALog file writer/property if it is only for debugging.",
+        "Restart the camera HAL after fixing permissions/policy, or reboot the device. The vendor hint says restart `camerahalserver`, but on Android this may be managed by init/HIDL/AIDL services.",
+        "Investigate `[UAH_CLIENT]: failed to get resource value` if performance/boosting features are impacted. It may indicate a missing/incompatible vendor performance service/resource table.",
+        "`ChargerInfo: SingleHyperPath not found` likely means the kernel/sysfs path for a specific charging feature is absent. Check only if fast charging/charging status is malfunctioning.",
+        "`/proc/lpm_message` and `/proc/suspend_clks` missing indicate expected MediaTek low-power debug proc entries are unavailable, often harmless on production kernels unless suspend/power debugging is required.",
+        "Avoid disabling SELinux as a permanent solution. If temporarily testing on an engineering build, switch to permissive only to confirm the cause, then implement proper policy/context fixes."
+    ],
+    "confidence": 0.86
+}

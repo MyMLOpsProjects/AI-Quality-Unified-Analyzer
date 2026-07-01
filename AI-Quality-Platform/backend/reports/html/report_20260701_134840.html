@@ -1,0 +1,18 @@
+
+        <html>
+        <body>
+
+        <h1>AQUA Investigation Report</h1>
+
+        <h2>Summary</h2>
+        <p>Logs are dominated by repeated Camera HAL APS_ALOG failures when attempting to create/write camera diagnostic log files under /data/vendor/cam_alog_*.txt. The component reports inability to open the file/directory and suggests SELinux is blocking access. Other repeated entries such as UAH resource lookup failures, missing charger hyper path, missing MediaTek proc nodes, thermal readings, and lowmemorykiller 'device has enough memory' messages appear to be vendor/platform noise and do not indicate an immediate crash or memory pressure issue.</p>
+
+        <h2>Severity</h2>
+        <p>Medium</p>
+
+        <h2>Root Cause</h2>
+        <p>Most likely a Camera HAL logging path permission/SELinux policy issue: camerahalserver/APS_ALOG cannot access or create files in /data/vendor, or the expected directory/context is missing/misconfigured.</p>
+
+        </body>
+        </html>
+        

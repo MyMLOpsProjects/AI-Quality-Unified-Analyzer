@@ -1,0 +1,18 @@
+{
+    "summary": "The log shows repeated Android vendor/service warnings rather than a clear application crash. The most prominent issue is the camera HAL/APS logging component repeatedly failing to create/open log files under /data/vendor/cam_alog_*.txt, with messages suggesting an SELinux or permission/path problem. There are also recurring UAH_CLIENT resource lookup failures, charger path warnings, and one MediaTek AAL ioctl error.",
+    "severity": "Medium",
+    "root_cause": "Most probable root cause is a vendor HAL permission/SELinux labeling or missing directory issue preventing camerahalserver/APS_ALOG from writing camera diagnostic logs to /data/vendor. Secondary messages likely come from unavailable optional vendor resources or kernel/sysfs nodes.",
+    "recommendations": [
+        "Check whether /data/vendor exists, has correct ownership/permissions, and correct SELinux context. On Android vendor builds this is usually not fixed by disabling SELinux, but by correcting file_contexts and service domain allow rules.",
+        "Inspect SELinux denials with `adb logcat -b all | grep -i avc` or `adb shell dmesg | grep -i avc` around the same timestamp.",
+        "Restart camera provider/camerahalserver after fixing permissions/contexts, or reboot the device.",
+        "Verify the camera HAL is not running in an unexpected SELinux domain and that it has write access only to the intended camera log directory/file type.",
+        "If this is a production/user device, do not disable SELinux. Treat the log message saying to disable SELinux as a vendor debugging hint, not a safe remediation.",
+        "For repeated `[UAH_CLIENT]: failed to get resource value`, check the vendor performance/resource manager service configuration. It may be noisy but not necessarily fatal.",
+        "For `ChargerInfo: SingleHyperPath not found`, verify whether the device/charger hardware supports that sysfs path. If unsupported, this may be harmless feature-detection noise.",
+        "For `AAL: IOCTL_MTK_AAL_EVENTCTL error: -1`, check MediaTek display/AAL driver compatibility and whether the related device node/ioctl is available in the current kernel/vendor image.",
+        "If the actual symptom is camera failure, collect a wider log including `logcat -b all`, `dmesg`, camera provider logs, and SELinux AVC denials during camera launch.",
+        "If the actual symptom is only log spam, lower or disable APS camera file logging in the vendor camera debug properties/configuration rather than allowing broad write permissions."
+    ],
+    "confidence": 0.81
+}

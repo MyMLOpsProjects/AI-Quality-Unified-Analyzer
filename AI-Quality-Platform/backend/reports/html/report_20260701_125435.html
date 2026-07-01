@@ -1,0 +1,18 @@
+
+        <html>
+        <body>
+
+        <h1>AQUA Investigation Report</h1>
+
+        <h2>Summary</h2>
+        <p>Logs show repeated vendor/system service errors, most notably camera HAL APS_ALOG failing to create/open camera diagnostic log files under /data/vendor, likely due to SELinux or missing directory/permission issues. Bluetooth power statistics collection also fails with RuntimeException error 9, preventing Bluetooth activity energy info collection. Additional repeated vendor warnings/errors indicate missing charger, UAH resource, and low-power proc nodes, suggesting device/vendor configuration mismatches or unsupported features.</p>
+
+        <h2>Severity</h2>
+        <p>Medium</p>
+
+        <h2>Root Cause</h2>
+        <p>Vendor HAL/framework configuration issues: camera HAL logging path is inaccessible or blocked by SELinux/permissions, Bluetooth controller energy reporting is failing or unsupported, and several vendor feature paths/resources are missing on this build/device.</p>
+
+        </body>
+        </html>
+        

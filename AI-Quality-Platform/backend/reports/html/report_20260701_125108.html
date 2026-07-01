@@ -1,0 +1,18 @@
+
+        <html>
+        <body>
+
+        <h1>AQUA Investigation Report</h1>
+
+        <h2>Summary</h2>
+        <p>Logs show repeated vendor/platform errors from MediaTek/OEM components: AAL ioctl failures, UAH resource lookup failures, missing ChargerInfo SingleHyperPath, and Camera HAL APS_ALOG failing to create log files under /data/vendor. No clear application crash, ANR, or fatal system service failure is present. The most actionable issue is Camera HAL logging/permission misconfiguration, while the other messages appear to be noisy vendor feature/configuration errors.</p>
+
+        <h2>Severity</h2>
+        <p>Medium</p>
+
+        <h2>Root Cause</h2>
+        <p>Most likely OEM/vendor firmware configuration or permission/SELinux policy mismatch: camerahalserver/APS_ALOG cannot write camera log files to /data/vendor, and several MediaTek/OEM features are calling unsupported or unavailable kernel/resource interfaces.</p>
+
+        </body>
+        </html>
+        
