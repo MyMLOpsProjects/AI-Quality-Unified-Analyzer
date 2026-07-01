@@ -21,7 +21,7 @@ class Settings(BaseSettings):
 
     AI_PROVIDER: str = "openai"
 
-    OPENAI_API_KEY: str = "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"
+    OPENAI_API_KEY: str = ""
 
     OPENAI_MODEL: str = "gpt-5.5"
 
